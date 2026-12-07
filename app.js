@@ -279,7 +279,7 @@
     manana.setHours(0, 0, 0, 0);
     manana.setDate(manana.getDate() + 1);
     var limite = new Date(manana);
-    limite.setFullYear(limite.getFullYear() + 1);
+    limite.setFullYear(limite.getFullYear() + 5);
     fecha.min = isoLocal(manana);
     fecha.max = isoLocal(limite);
 
@@ -295,7 +295,7 @@
         d = parseLocal(v);
         if (isNaN(d.getTime()) || d.getFullYear() < 1000) { msg = "Esa fecha no es válida. Elígela en el calendario."; d = null; }
         else if (d < manana) { msg = "Esa fecha ya pasó o es hoy. Elige una a partir de mañana, " + fmtCorta.format(manana) + "."; d = null; }
-        else if (d > limite) { msg = "Solo reservamos con hasta un año de anticipación: elige una fecha antes del " + fmtCorta.format(limite) + "."; d = null; }
+        else if (d > limite) { msg = "Solo reservamos con hasta cinco años de anticipación: elige una fecha antes del " + fmtCorta.format(limite) + "."; d = null; }
       }
       if (d) { err.hidden = true; fecha.removeAttribute("aria-invalid"); }
       else if (mostrar) {
